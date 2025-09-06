@@ -1,14 +1,17 @@
+'use client';
+
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import { Star, Wifi, Utensils, Tv, ParkingSquare, Heater, Share2 } from 'lucide-react';
+import { useSelector } from 'react-redux';
 
-import { properties } from '@/lib/data';
 import { Separator } from '@/components/ui/separator';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import Reviews from '@/components/properties/Reviews';
 import Recommendations from '@/components/ai/Recommendations';
+import type { RootState } from '@/lib/redux/store';
 
 const amenityIcons: { [key: string]: React.ReactNode } = {
   'Wifi': <Wifi className="w-5 h-5" />,
@@ -19,7 +22,9 @@ const amenityIcons: { [key: string]: React.ReactNode } = {
 };
 
 export default function PropertyPage({ params }: { params: { id: string } }) {
-  const property = properties.find((p) => p.id === params.id);
+  const property = useSelector((state: RootState) => 
+    state.properties.properties.find((p) => p.id === params.id)
+  );
 
   if (!property) {
     notFound();

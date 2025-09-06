@@ -1,10 +1,14 @@
 'use client';
 
-import { properties } from '@/lib/data';
+import { useSelector } from 'react-redux';
 import PropertyCard from '@/components/properties/PropertyCard';
 import Image from 'next/image';
+import type { RootState } from '@/lib/redux/store';
+
 
 export default function Home() {
+  const properties = useSelector((state: RootState) => state.properties.properties);
+
   return (
     <div className="grid grid-cols-1 lg:grid-cols-[60%_40%] xl:grid-cols-[minmax(0,1fr)_40rem] lg:h-[calc(100vh-81px)]">
       <div className="overflow-y-auto">
@@ -27,7 +31,7 @@ export default function Home() {
         <div className="absolute inset-0 bg-background/20 flex items-center justify-center">
             <div className="bg-background/80 p-4 rounded-lg text-center">
                 <h3 className="font-bold">Map View Unavailable</h3>
-                <p className="text-sm text-muted-foreground">Please configure Google Maps API key.</p>
+                <p className="text-sm text-muted-foreground">Map functionality will be available soon.</p>
             </div>
         </div>
       </div>

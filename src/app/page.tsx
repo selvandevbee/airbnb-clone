@@ -1,3 +1,5 @@
+'use client';
+
 import { properties } from '@/lib/data';
 import PropertyCard from '@/components/properties/PropertyCard';
 import PropertyMap from '@/components/properties/PropertyMap';

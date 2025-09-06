@@ -2,20 +2,9 @@
 
 import { properties } from '@/lib/data';
 import PropertyCard from '@/components/properties/PropertyCard';
-import PropertyMap from '@/components/properties/PropertyMap';
-import { APIProvider } from '@vis.gl/react-google-maps';
+import Image from 'next/image';
 
 export default function Home() {
-  if (!process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY) {
-    return (
-      <div className="container mx-auto px-4 py-8 text-center">
-        <p className="text-destructive">
-          Google Maps API key is missing. Please set NEXT_PUBLIC_GOOGLE_MAPS_API_KEY environment variable.
-        </p>
-      </div>
-    );
-  }
-
   return (
     <div className="grid grid-cols-1 lg:grid-cols-[60%_40%] xl:grid-cols-[minmax(0,1fr)_40rem] lg:h-[calc(100vh-81px)]">
       <div className="overflow-y-auto">
@@ -27,10 +16,20 @@ export default function Home() {
           </div>
         </div>
       </div>
-      <div className="hidden lg:block lg:h-[calc(100vh-81px)] sticky top-[81px]">
-        <APIProvider apiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY}>
-          <PropertyMap properties={properties} />
-        </APIProvider>
+      <div className="hidden lg:block lg:h-[calc(100vh-81px)] sticky top-[81px] relative">
+        <Image 
+          src="https://picsum.photos/seed/map-placeholder/800/1200" 
+          alt="Map placeholder"
+          fill
+          className="object-cover"
+          data-ai-hint="world map"
+        />
+        <div className="absolute inset-0 bg-background/20 flex items-center justify-center">
+            <div className="bg-background/80 p-4 rounded-lg text-center">
+                <h3 className="font-bold">Map View Unavailable</h3>
+                <p className="text-sm text-muted-foreground">Please configure Google Maps API key.</p>
+            </div>
+        </div>
       </div>
     </div>
   );

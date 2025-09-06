@@ -1,0 +1,142 @@
+openapi: 3.0.0
+info:
+  title: Clone AirBNB API
+  description: API for managing properties in the Clone AirBNB application, mirroring the Redux store structure.
+  version: 1.0.0
+servers:
+  - url: /api
+paths:
+  /properties:
+    get:
+      summary: Get all properties
+      description: Retrieves a list of all properties.
+      responses:
+        '200':
+          description: A list of properties.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Property'
+    post:
+      summary: Add a new property
+      description: Adds a new property to the list.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Property'
+      responses:
+        '201':
+          description: Property created successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Property'
+  /properties/{id}:
+    get:
+      summary: Get property by ID
+      description: Retrieves a single property by its unique ID.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID of the property to retrieve.
+          schema:
+            type: string
+      responses:
+        '200':
+          description: The requested property.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Property'
+        '404':
+          description: Property not found.
+
+components:
+  schemas:
+    Review:
+      type: object
+      properties:
+        id:
+          type: string
+        author:
+          type: string
+        avatarUrl:
+          type: string
+          format: url
+        date:
+          type: string
+        rating:
+          type: number
+          format: float
+        text:
+          type: string
+    Host:
+      type: object
+      properties:
+        name:
+          type: string
+        avatarUrl:
+          type: string
+          format: url
+    Coordinates:
+      type: object
+      properties:
+        lat:
+          type: number
+          format: float
+        lng:
+          type: number
+          format: float
+    Property:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        location:
+          type: string
+        pricePerNight:
+          type: number
+          format: integer
+        rating:
+          type: number
+          format: float
+        images:
+          type: array
+          items:
+            type: string
+            format: url
+        amenities:
+          type: array
+          items:
+            type: string
+        host:
+          $ref: '#/components/schemas/Host'
+        reviews:
+          type: array
+          items:
+            $ref: '#/components/schemas/Review'
+        type:
+          type: string
+        guests:
+          type: number
+          format: integer
+        bedrooms:
+          type: number
+          format: integer
+        beds:
+          type: number
+          format: integer
+        baths:
+          type: number
+          format: float
+        coordinates:
+          $ref: '#/components/schemas/Coordinates'
